@@ -1,0 +1,6 @@
+{
+  "name": "PICO Chess LAN",
+  "description": "Ultra-lightweight PICO-8 pixel-art online chess with local Radmin VPN/LAN lobby server, live chat, rematch, and 12-language localization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

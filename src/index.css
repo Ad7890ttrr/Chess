@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official PICO-8 16-Color Palette */
+  --color-p8-black: #000000;
+  --color-p8-navy: #1d2b53;
+  --color-p8-plum: #7e2553;
+  --color-p8-green-dark: #008751;
+  --color-p8-brown: #ab5236;
+  --color-p8-slate: #5f574f;
+  --color-p8-silver: #c2c3c7;
+  --color-p8-white: #fff1e8;
+  --color-p8-red: #ff004d;
+  --color-p8-orange: #ffa300;
+  --color-p8-yellow: #ffec27;
+  --color-p8-green: #00e436;
+  --color-p8-blue: #29adff;
+  --color-p8-indigo: #83769c;
+  --color-p8-pink: #ff77a8;
+  --color-p8-peach: #ffccaa;
+
+  /* Derived low-contrast structural surfaces (staying true to PICO-8 navy/slate tone) */
+  --color-surface-canvas: #131c38;
+  --color-surface-panel: #1d2b53;
+  --color-surface-raised: #283868;
+  --color-surface-border: #5f574f;
+  --color-surface-border-bright: #83769c;
+
+  /* Typography */
+  --font-display: "Pixelify Sans", "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans CJK", "Malgun Gothic", "Microsoft YaHei", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #131c38;
+    color: #fff1e8;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #ffec27;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp retro pixel scrollbar without blur or gradients */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131c38;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5f574f;
+  border: 1px solid #131c38;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #83769c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
